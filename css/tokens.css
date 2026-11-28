@@ -1,0 +1,212 @@
+/* =====================================================================
+   MATRICE — jetons du design system (prototype UX/UI V6.1)
+   Source unique : fonds clairs (Blanc Apple, Blanc glacier, Argent minéral) et graphite, identités chromatiques
+   (Electric Lagoon, Opal), couleurs fonctionnelles, tailles, rayons, ombres, verre, durées. Aucune valeur en dur ailleurs.
+   Attributs posés sur <html> par js/app.js : data-appearance (light|dark), data-palette (lagoon|opal), data-bg (apple|glacier|mineral).
+   ===================================================================== */
+
+@font-face{font-family:"Space Grotesk";src:url("../assets/fonts/space-grotesk-latin-var.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url("../assets/fonts/geist-latin-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../assets/fonts/ibm-plex-mono-latin-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+
+:root{
+  color-scheme: light;
+  --font-display: "Space Grotesk", "Geist", system-ui, sans-serif;
+  --font-ui: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Neutres — mode clair, fond « Blanc glacier » par défaut */
+  --c-bg: #EFF3F5;
+  --c-surface: #FFFFFF;     /* surfaces métier, toujours opaques */
+  --c-surface-2: #F5F7F8;   /* tuiles internes, faits clés */
+  --c-line: #DCE2E6;
+  --c-ink: #1E1F22;
+  --c-ink-2: #565B62;       /* ≥ 5,5:1 sur les trois fonds */
+  --c-ink-3: #5D6269;
+  --c-row-alt: #F7F9FA;
+  --c-hover: #EDF1F3;
+  --c-primary: #1E1F22; --c-on-primary: #FFFFFF;
+  --hair: rgb(28 38 48 / .08);
+  --hair-strong: rgb(28 38 48 / .14);
+
+  /* Identité chromatique — Electric Lagoon (défaut) */
+  --p1: #247E91; --p2: #72C9B4; --p3: #72C9B4;
+  --accent: #247E91;
+  --accent-ink: #1E6F80;
+  --accent-tint: rgb(36 126 145 / .10);
+  --accent-ring: rgb(36 126 145 / .38);
+  --grad: linear-gradient(110deg, var(--p1), var(--p2) 75%, var(--p3));
+  --tile: linear-gradient(145deg, #2A8DA0 0%, #1F6F80 100%);   /* carré des modules : pictogramme blanc */
+  --on-tile: #FFFFFF;
+  --chart-fill-top: rgb(114 201 180 / .34); --chart-fill-bot: rgb(36 126 145 / 0);
+  --glow: rgb(114 201 180 / .55);
+  /* Bloc principal (Booking) : texte blanc ≥ 4,8:1 sur la zone la plus claire, courbe et lueurs comprises */
+  --hero: radial-gradient(55% 120% at 8% 0%, rgb(114 201 180 / .12), rgb(114 201 180 / 0) 70%), linear-gradient(118deg, #0C323C 0%, #124B5A 42%, #165C6C 72%, #186274 100%);
+  --hero-ink: #FFFFFF; --hero-ink-2: rgb(255 255 255 / .95); --hero-sep: rgb(255 255 255 / .16);
+  --hero-halo: 0 0 1px rgb(19 70 82 / .9), 0 0 5px rgb(19 70 82 / .85), 0 0 10px rgb(19 70 82 / .5);   /* détache le texte du filet de la courbe */
+  /* Liquid Flow : vague en trois couches (pétrole, menthe, pétrole clair), volume et reflet de crête */
+  --lf-b1: rgb(36 126 145 / .62); --lf-b2: rgb(114 201 180 / .3); --lf-b3: rgb(60 170 172 / .46);
+  --lf-m1: rgb(114 201 180 / .36); --lf-m2: rgb(36 126 145 / .5); --lf-m3: rgb(114 201 180 / .34);
+  --lf-f1: rgb(8 36 44 / .58); --lf-f2: rgb(10 48 58 / .5);
+  --lf-v1: rgb(255 255 255 / .10); --lf-v2: rgb(255 255 255 / 0); --lf-v3: rgb(4 24 30 / .26);
+  --lf-shadow: rgb(4 22 28 / .45);
+  --lf-g1: rgb(255 255 255 / .14); --lf-g2: rgb(255 255 255 / 0); --lf-p1: rgb(114 201 180 / .09); --lf-p2: rgb(114 201 180 / 0);
+  --lf-s1: rgb(255 255 255 / 0); --lf-s2: rgb(214 248 238 / .42); --lf-s3: rgb(255 255 255 / .14); --lf-s4: rgb(214 248 238 / .38);
+  --hero-shadow: 0 0 0 .5px rgb(19 70 82 / .4), inset 0 1px 0 rgb(255 255 255 / .16), 0 14px 30px -18px rgb(19 70 82 / .7);
+  /* Lueur du socle, derrière la navigation en verre seulement */
+  --amb-1: rgb(36 126 145 / .2); --amb-2: rgb(114 201 180 / .26); --amb-side: rgb(36 126 145 / .07);
+
+  /* Couleurs fonctionnelles — indépendantes de la palette */
+  --c-ok: #52755D; --c-warn: #B59A3B; --c-warn-ink: #846A1C; --c-err: #A55353; --c-err-ink: #943F3F; --c-info: #4F6E85; --c-off: #737873;
+  --c-due-bg: #F8ECEC;      /* échu non soldé : fond rouge très discret */
+  --c-ok-bg: rgb(82 117 93 / .11);
+
+  /* Avatars : palette désaturée (fond / initiales) */
+  --av0: #DDE7EA; --av0i: #2F4C55; --av1: #E4E1EE; --av1i: #463F66; --av2: #EBE3DC; --av2i: #5B4636; --av3: #DFE9E2; --av3i: #33513E; --av4: #EEE0E7; --av4i: #5E3A4C;
+
+  /* Profondeur */
+  --shadow-card: 0 0 0 .5px rgb(28 38 48 / .07), 0 1px 2px rgb(28 38 48 / .04), 0 6px 18px -12px rgb(28 38 48 / .14);
+  --shadow-raise: 0 0 0 .5px rgb(28 38 48 / .08), 0 2px 6px -1px rgb(28 38 48 / .06), 0 18px 40px -16px rgb(28 38 48 / .22);
+  --shadow-float: 0 0 0 .5px rgb(28 38 48 / .10), 0 6px 14px -4px rgb(28 38 48 / .10), 0 30px 64px -20px rgb(28 38 48 / .30);
+  --scrim: rgb(20 26 32 / .26);
+  --plan: rgb(28 38 48 / .09);
+
+  /* Verre optique (navigation uniquement) : translucidité, reflet, liseré lumineux fin, ombre diffuse */
+  --glass-bg: rgb(255 255 255 / .36); --glass-strong: rgb(252 253 254 / .9);
+  --glass-blur: 22px; --glass-sat: 2.2; --glass-bright: 1.06;
+  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / .5) 0, rgb(255 255 255 / .1) 18%, rgb(255 255 255 / 0) 46%, rgb(255 255 255 / .08) 100%), radial-gradient(120% 40% at 10% 0%, rgb(255 255 255 / .4), rgb(255 255 255 / 0) 60%);
+  --glass-edge: linear-gradient(160deg, rgb(255 255 255 / 1) 0%, rgb(255 255 255 / .45) 22%, rgb(255 255 255 / .08) 50%, var(--glass-tint) 78%, rgb(255 255 255 / .75) 100%);
+  --glass-tint: rgb(114 201 180 / .55);   /* réfraction : le liseré prend une nuance de la palette */
+  --glass-depth: inset 0 1px 0 rgb(255 255 255 / .85), inset 0 -1px 1px rgb(255 255 255 / .3), inset 0 0 14px rgb(255 255 255 / .22);
+  --glass-shadow: 0 0 0 .5px rgb(20 40 50 / .08), 0 1px 2px rgb(20 40 50 / .05), 0 12px 30px -14px rgb(20 40 50 / .24), 0 44px 90px -40px rgb(20 40 50 / .3);
+  --lens-bg: radial-gradient(120% 170% at 50% -30%, rgb(255 255 255 / .9), rgb(255 255 255 / .38) 55%, rgb(255 255 255 / .16));
+  --lens-edge: inset 0 0 0 .5px rgb(255 255 255 / .95), inset 0 -1px 1.5px rgb(20 40 50 / .07), 0 1px 2px rgb(20 40 50 / .10), 0 4px 12px -5px rgb(20 40 50 / .25);
+  --lens: var(--accent-tint);
+  --lens-shadow: inset 0 0 0 .5px var(--accent-ring);
+  --thumb: #FFFFFF;
+  --thumb-shadow: 0 0 0 .5px rgb(0 0 0 / .08), 0 1px 2px rgb(0 0 0 / .08), 0 2px 6px -2px rgb(0 0 0 / .10);
+
+  /* Rayons */
+  --r-btn: 8px; --r-field: 8px; --r-table: 8px; --r-card: 14px; --r-menu: 12px; --r-modal: 16px; --r-panel: 18px; --r-nav: 18px; --r-tile: 10px; --r-hero: 18px;
+
+  /* Typographie — V5 : densité professionnelle */
+  --ts: 1;
+  --fs-page: calc(1.375rem * var(--ts));
+  --fs-section: calc(.875rem * var(--ts));
+  --fs-body: calc(.875rem * var(--ts));
+  --fs-list: calc(.8125rem * var(--ts));
+  --fs-nav: calc(.8125rem * var(--ts));
+  --fs-small: calc(.71875rem * var(--ts));
+  --fs-kpi: calc(1.5rem * var(--ts));
+  --fw-body: 400; --fw-strong: 560; --fw-title: 620;
+  --lh: 1.4; --ls: 0;
+
+  /* Densité */
+  --row-h: 30px; --btn-h: 30px; --touch: 24px;
+  --gap: 12px; --pad: 14px; --pad-main: 22px;
+
+  /* Durées */
+  --d-panel: 180ms; --d-menu: 150ms; --d-modal: 160ms; --d-hover: 100ms; --d-toast: 150ms;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+
+  --side-w: 236px; --side-w-mini: 64px; --top-h: 50px; --dock-w: clamp(340px, 28vw, 440px); --frame: 10px;
+}
+
+/* Fonds clairs au choix (mode clair seulement, indépendants de la palette) */
+:root[data-bg="apple"]{ --c-bg: #F5F5F7; }
+:root[data-bg="mineral"]{ --c-bg: #E8EBED; }
+
+/* Opal — palette alternative */
+:root[data-palette="opal"]{
+  --p1: #78B9AD; --p2: #A6B5E8; --p3: #D8A4C5;
+  --accent: #8C9FDB; --accent-ink: #4F6AA8;
+  --accent-tint: rgb(166 181 232 / .24); --accent-ring: rgb(120 140 210 / .45);
+  --grad: linear-gradient(110deg, var(--p1), var(--p2) 50%, var(--p3));
+  --tile: linear-gradient(145deg, #8CC6BB 0%, #A6B5E8 55%, #D8A4C5 100%);
+  --on-tile: #1E1F22;
+  --chart-fill-top: rgb(166 181 232 / .40); --chart-fill-bot: rgb(216 164 197 / 0);
+  --glow: rgb(166 181 232 / .65);
+  /* texte graphite ≥ 4,7:1 sur la zone la plus sombre */
+  --hero: radial-gradient(55% 120% at 8% 0%, rgb(255 255 255 / .3), rgb(255 255 255 / 0) 70%), linear-gradient(118deg, #8FC6BB 0%, #A9BBE6 50%, #CDA9D2 78%, #D8A4C5 100%);
+  --hero-ink: #1E1F22; --hero-ink-2: rgb(30 31 34 / .84); --hero-sep: rgb(30 31 34 / .14);
+  --hero-halo: none;
+  --lf-b1: rgb(120 185 173 / .7); --lf-b2: rgb(166 181 232 / .62); --lf-b3: rgb(216 164 197 / .7);
+  --lf-m1: rgb(255 255 255 / .34); --lf-m2: rgb(166 181 232 / .45); --lf-m3: rgb(255 255 255 / .3);
+  --lf-f1: rgb(216 164 197 / .45); --lf-f2: rgb(120 185 173 / .5);
+  --lf-v1: rgb(255 255 255 / .26); --lf-v2: rgb(255 255 255 / 0); --lf-v3: rgb(70 60 130 / .08);
+  --lf-shadow: rgb(80 70 150 / .2);
+  --lf-g1: rgb(255 255 255 / .4); --lf-g2: rgb(255 255 255 / 0); --lf-p1: rgb(255 255 255 / .35); --lf-p2: rgb(255 255 255 / 0);
+  --lf-s1: rgb(255 255 255 / 0); --lf-s2: rgb(255 255 255 / .95); --lf-s3: rgb(255 255 255 / .4); --lf-s4: rgb(255 255 255 / .9);
+  --hero-shadow: 0 0 0 .5px rgb(120 140 190 / .35), inset 0 1px 0 rgb(255 255 255 / .4), 0 14px 30px -18px rgb(120 130 190 / .7);
+  --amb-1: rgb(166 181 232 / .34); --amb-2: rgb(216 164 197 / .28); --amb-side: rgb(166 181 232 / .12);
+  --glass-tint: rgb(216 164 197 / .6);
+}
+
+/* Mode sombre — graphite de référence */
+:root[data-appearance="dark"]{
+  color-scheme: dark;
+  --c-bg: #1E1F22; --c-surface: #27282C; --c-surface-2: #2E2F34; --c-line: #3A3B40;
+  --c-ink: #ECECEE; --c-ink-2: #B4B5BA; --c-ink-3: #AEAFB5;
+  --c-row-alt: #2B2C30; --c-hover: #303136;
+  --c-primary: #ECECEE; --c-on-primary: #1E1F22;
+  --hair: rgb(255 255 255 / .07); --hair-strong: rgb(255 255 255 / .13);
+  --accent: #72C9B4; --accent-ink: #72C9B4; --accent-tint: rgb(114 201 180 / .14); --accent-ring: rgb(114 201 180 / .45);
+  --chart-fill-top: rgb(114 201 180 / .30); --chart-fill-bot: rgb(36 126 145 / 0);
+  --c-ok: #8FB096; --c-warn: #C2A64E; --c-warn-ink: #CBB060; --c-err: #C98585; --c-err-ink: #E6A3A3; --c-info: #8FAAC0; --c-off: #959B95;
+  --c-due-bg: #402E32; --c-ok-bg: rgb(143 176 150 / .14);
+  --av0: #33454B; --av0i: #CFE0E5; --av1: #3B3950; --av1i: #DAD5F0; --av2: #463C35; --av2i: #EADCCF; --av3: #33443A; --av3i: #D2E6D8; --av4: #4A3742; --av4i: #F0D7E3;
+  --shadow-card: 0 0 0 .5px rgb(255 255 255 / .07), 0 1px 2px rgb(0 0 0 / .3), 0 8px 22px -14px rgb(0 0 0 / .6);
+  --shadow-raise: 0 0 0 .5px rgb(255 255 255 / .08), 0 2px 6px -1px rgb(0 0 0 / .3), 0 18px 40px -14px rgb(0 0 0 / .6);
+  --shadow-float: 0 0 0 .5px rgb(255 255 255 / .10), 0 6px 14px -4px rgb(0 0 0 / .4), 0 30px 64px -20px rgb(0 0 0 / .7);
+  --scrim: rgb(0 0 0 / .5); --plan: rgb(236 236 238 / .12);
+  --glass-bg: rgb(52 54 60 / .42); --glass-strong: rgb(40 41 46 / .92);
+  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / .09) 0, rgb(255 255 255 / .02) 30%, rgb(255 255 255 / 0) 55%), radial-gradient(130% 50% at 0% 0%, rgb(255 255 255 / .06), rgb(255 255 255 / 0) 60%);
+  --glass-edge: linear-gradient(160deg, rgb(255 255 255 / .38) 0%, rgb(255 255 255 / .12) 24%, rgb(255 255 255 / .03) 52%, var(--glass-tint) 80%, rgb(255 255 255 / .16) 100%);
+  --glass-tint: rgb(114 201 180 / .3);
+  --glass-depth: inset 0 1px 0 rgb(255 255 255 / .14), inset 0 -1px 1px rgb(255 255 255 / .04), inset 0 0 14px rgb(255 255 255 / .03);
+  --lens-bg: radial-gradient(120% 170% at 50% -30%, rgb(255 255 255 / .2), rgb(255 255 255 / .07) 55%, rgb(255 255 255 / .03));
+  --lens-edge: inset 0 0 0 .5px rgb(255 255 255 / .22), inset 0 -1px 1.5px rgb(0 0 0 / .25), 0 1px 2px rgb(0 0 0 / .3), 0 4px 12px -5px rgb(0 0 0 / .5);
+  --glass-shadow: 0 0 0 .5px rgb(0 0 0 / .55), 0 2px 4px rgb(0 0 0 / .2), 0 18px 44px -14px rgb(0 0 0 / .6);
+  --glass-bright: 1;
+  --thumb: #3A3B41; --thumb-shadow: 0 0 0 .5px rgb(255 255 255 / .10), inset 0 1px 0 rgb(255 255 255 / .07), 0 1px 3px rgb(0 0 0 / .4);
+  --glow: rgb(114 201 180 / .6);
+  --hero-shadow: 0 0 0 .5px rgb(255 255 255 / .08), inset 0 1px 0 rgb(255 255 255 / .12), 0 14px 30px -18px rgb(0 0 0 / .8);
+  --amb-1: rgb(36 126 145 / .22); --amb-2: rgb(114 201 180 / .10);
+}
+:root[data-appearance="dark"][data-palette="opal"]{
+  --accent: #A6B5E8; --accent-ink: #A6B5E8; --accent-tint: rgb(166 181 232 / .15); --accent-ring: rgb(166 181 232 / .45);
+  --chart-fill-top: rgb(166 181 232 / .30); --chart-fill-bot: rgb(216 164 197 / 0);
+  --glow: rgb(166 181 232 / .65);
+  --amb-1: rgb(166 181 232 / .16); --amb-2: rgb(216 164 197 / .10);
+  --glass-tint: rgb(216 164 197 / .3);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-appearance]){ color-scheme: dark; --c-bg: #1E1F22; --c-surface: #27282C; --c-ink: #ECECEE; --c-ink-2: #B4B5BA; }
+}
+
+/* Réglages de confort */
+:root[data-contrast="high"]{ --c-ink-2: var(--c-ink); --c-ink-3: var(--c-ink-2); --hair: rgb(28 38 48 / .22); --hair-strong: rgb(28 38 48 / .32); --c-line: #C3CBD1; }
+:root[data-appearance="dark"][data-contrast="high"]{ --c-ink-3: #B4B5BA; --hair: rgb(255 255 255 / .18); --hair-strong: rgb(255 255 255 / .28); --c-line: #55565C; }
+:root[data-weight="strong"]{ --fw-body: 470; --fw-strong: 640; --fw-title: 700; }
+:root[data-leading="airy"]{ --lh: 1.6; }
+:root[data-tracking="wide"]{ --ls: .015em; }
+
+/* Densité — ordinateur */
+:root[data-density="standard"]{ --row-h: 34px; --gap: 14px; --pad: 16px; }
+:root[data-density="confort"]{ --row-h: 42px; --gap: 18px; --pad: 20px; }
+@media (max-width: 1023px){
+  :root{ --row-h: 32px; --btn-h: 34px; --pad-main: 18px; }
+  :root[data-density="standard"]{ --row-h: 38px; }
+  :root[data-density="confort"]{ --row-h: 44px; }
+}
+/* Téléphone */
+@media (max-width: 760px){
+  :root{ --fs-page: calc(1.1875rem * var(--ts)); --fs-section: calc(.875rem * var(--ts)); --fs-nav: calc(.6875rem * var(--ts));
+    --fs-kpi: calc(1.125rem * var(--ts)); --pad-main: 12px; --pad: 12px; --gap: 10px; --frame: 10px; --r-card: 14px; --r-hero: 16px; }
+}
+@media (pointer: coarse){ :root{ --touch: 44px; } }
+
+/* Animations coupées */
+:root[data-motion="off"]{ --d-panel: 0ms; --d-menu: 0ms; --d-modal: 0ms; --d-hover: 0ms; --d-toast: 0ms; }
+@media (prefers-reduced-motion: reduce){ :root{ --d-panel: 0ms; --d-menu: 0ms; --d-modal: 0ms; --d-hover: 0ms; --d-toast: 0ms; } }
