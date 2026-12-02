@@ -1,7 +1,7 @@
-# MATRICE — aperçu du prototype UX/UI (V11)
+# MATRICE — aperçu du prototype UX/UI (V13.1)
 
 Aperçu statique, lisible sans JavaScript : captures Mac (1440 × 900) et iPhone (393 × 852) de chaque écran, puis le texte affiché.
-Données fictives. Branche `ux/refonte-uxui`, commit `df9d571`, généré le 02/12/2026 09:22:45.
+Données fictives. Branche `ux/refonte-uxui`, commit `1ccb11b`, généré le 02/12/2026 16:20:18.
 Prototype interactif : https://claude.ai/artifact/4bEGUsBscbkLQj9jM5CMpE · Code : https://github.com/Antcb/lartbo-matrice/tree/ux/refonte-uxui/prototype-ux
 
 ## Écrans
@@ -2023,7 +2023,6 @@ Autour de quelle ville
 300 km
 Chercher autour
 21 structures
-AC
 
 AGENT TOURNEUR · PRODUCTEUR DE SPECTACLES
 
@@ -2034,7 +2033,6 @@ Paris · Paris (75) · Île-de-France
 Jules Arnaud
 Booker
 Aucune date
-AO
 
 ASSOCIATION · FESTIVAL
 
@@ -2045,7 +2043,6 @@ Annecy · Haute-Savoie (74) · Auvergne-Rhône-Alpes
 Lucie Fabre
 Coordination
 Dernière date 29/05/2026
-CC
 
 SALLE
 
@@ -2055,7 +2052,6 @@ Bruxelles · Région de Bruxelles-Capitale · Belgique
 
 Aucun contact
 Aucune date
-FM
 
 FESTIVAL · MAIRIE / COLLECTIVITÉ
 
@@ -2066,7 +2062,6 @@ Niort · Deux-Sèvres (79) · Nouvelle-Aquitaine
 Inès Carrel
 Direction
 Dernière date 18/07/2026
-FT
 
 FESTIVAL · ASSOCIATION
 
@@ -2077,7 +2072,6 @@ Auch · Gers (32) · Occitanie
 Lucie Fabre
 Production
 Prochaine date 10 juil. 2027
-CS
 
 SALLE · CAFÉ CONCERT
 
@@ -2089,7 +2083,6 @@ Morgane Le Gall
 ★
 Programmateur·rice · + 1
 Prochaine date 3 déc. 2026
-FS
 
 SCÈNE DE MUSIQUES ACTUELLES · SALLE
 
@@ -2099,7 +2092,6 @@ Lille · Nord (59) · Hauts-de-France
 
 Aucun contact
 Prochaine date 6 févr. 2027
-V
 
 SCÈNE DE MUSIQUES ACTUELLES
 
@@ -2110,7 +2102,6 @@ Dijon · Côte-d’Or (21) · Bourgogne-Franche-Comté
 Hugo Ménard
 Régie générale
 Dernière date 13/02/2026
-CR
 
 CAFÉ CONCERT · BAR / CLUB
 
@@ -2121,7 +2112,6 @@ Angers · Maine-et-Loire (49) · Pays de la Loire
 Paul Ledoux
 Direction
 Aucune date
-GK
 
 SALLE · CAFÉ CONCERT
 
@@ -2133,7 +2123,6 @@ Camille Rouet
 ★
 Programmateur·rice
 Dernière date 20/03/2026
-HB
 
 SALLE · SCÈNE DE MUSIQUES ACTUELLES
 
@@ -2144,7 +2133,6 @@ Nantes · Loire-Atlantique (44) · Pays de la Loire
 Paul Ternier
 Président·e · + 1
 Prochaine date 28 nov. 2026
-M
 
 SALLE
 
@@ -2154,7 +2142,6 @@ Besançon · Doubs (25) · Bourgogne-Franche-Comté
 
 Aucun contact
 Dernière date 14/02/2026
-P
 
 ASSOCIATION · SALLE
 
@@ -2164,7 +2151,6 @@ Tours · Indre-et-Loire (37) · Centre-Val de Loire
 
 Aucun contact
 Prochaine date 16 janv. 2027
-R
 
 SALLE · BAR / CLUB
 
@@ -2175,7 +2161,6 @@ Marseille · Bouches-du-Rhône (13) · Provence-Alpes-Côte d’Azur
 Sarah Benali
 Programmateur·rice
 Prochaine date 12 mars 2027
-NL
 
 FESTIVAL
 
@@ -2185,7 +2170,6 @@ Strasbourg · Bas-Rhin (67) · Grand Est
 
 Aucun contact
 Aucune date
-OL
 
 THÉÂTRE
 
@@ -2196,7 +2180,6 @@ Limoges · Haute-Vienne (87) · Nouvelle-Aquitaine
 Claire Vigier
 Administration
 Prochaine date 2 avr. 2027
-RL
 
 FESTIVAL
 
@@ -2207,7 +2190,6 @@ Sète · Hérault (34) · Occitanie
 Nathan Esposito
 Direction
 Prochaine date 24 juil. 2027
-SP
 
 SALLE
 
@@ -2218,7 +2200,6 @@ Lyon · Rhône (69) · Auvergne-Rhône-Alpes
 Sophie Dariot
 Programmateur·rice
 Prochaine date 12 déc. 2026
-SR
 
 SALLE · MAIRIE / COLLECTIVITÉ
 
@@ -2229,7 +2210,6 @@ Vannes · Morbihan (56) · Bretagne
 Inès Moreau
 Programmateur·rice
 Aucune date
-TR
 
 THÉÂTRE · SCÈNE NATIONALE
 
@@ -2240,7 +2220,6 @@ Dijon · Côte-d’Or (21) · Bourgogne-Franche-Comté
 Hugo Ménard
 Direction technique
 Prochaine date 5 déc. 2026
-VP
 
 MAIRIE / COLLECTIVITÉ
 
@@ -2286,7 +2265,6 @@ Chercher autour
 1 structure
 Recherche : « ternier »
 Réinitialiser les filtres
-HB
 
 SALLE · SCÈNE DE MUSIQUES ACTUELLES
 
@@ -2313,13 +2291,14 @@ Prochaine date 28 nov. 2026
 
 ```text
 Structures
-CS
 
 SALLE · CAFÉ CONCERT
 
 La Cale Sèche
 
 Brest · Finistère (29) · Bretagne
+
+Prochaine date 3 déc. 2026 — Frères Cobalt, Option Salle0 date confirmée sur 1 poséeDernier échange il y a 3 j (24/11/2026)1 suivi en cours (Option)
 
 calesche.test
 DONNÉES FICTIVES
@@ -2340,18 +2319,6 @@ morgane@calesche.test
 
 + 1 autre contact : Yann Kerhervé
 
-Prochaine date
-3 déc. 2026
-Frères Cobalt · Option Salle
-Dates confirmées
-0
-sur 1 date posée
-Dernier échange
-il y a 3 j
-24/11/2026
-Suivis en cours
-1
-Option
 Accueil
 Suivi
 1
@@ -2364,14 +2331,13 @@ Festivals / salles
 Coordonnées administratives
 Historique de la relation
 3
-Dates et échanges, du plus récent au plus ancien
-03/12/2026
+3 déc. 2026
 Frères Cobalt — Option Salle
 2 400 €
-24/11/2026
+24 nov. 2026
 Appel · Morgane Le Gall
 Confirmation attendue la semaine prochaine ; hébergement réservé de leur côté.
-01/09/2026
+1 sept. 2026
 Mail · Morgane Le Gall
 Prospection — Frères Cobalt, décembre 2026
 Tâches
@@ -2418,13 +2384,14 @@ Brest · 220 pers. · Payant · 12 € en moyenne
 
 ```text
 Structures
-CS
 
 SALLE · CAFÉ CONCERT
 
 La Cale Sèche
 
 Brest · Finistère (29) · Bretagne
+
+Prochaine date 3 déc. 2026 — Frères Cobalt, Option Salle0 date confirmée sur 1 poséeDernier échange il y a 3 j (24/11/2026)1 suivi en cours (Option)
 
 calesche.test
 DONNÉES FICTIVES
@@ -2445,18 +2412,6 @@ morgane@calesche.test
 
 + 1 autre contact : Yann Kerhervé
 
-Prochaine date
-3 déc. 2026
-Frères Cobalt · Option Salle
-Dates confirmées
-0
-sur 1 date posée
-Dernier échange
-il y a 3 j
-24/11/2026
-Suivis en cours
-1
-Option
 Accueil
 Suivi
 1
@@ -2637,30 +2592,30 @@ regie@calesche.test
 ```text
 Contacts
 LF
+
+CONTACT
+DONNÉES FICTIVES
+
 Lucie Fabre
 
 Production
-DONNÉES FICTIVES
 
-Mail
-lucie@tilleuls.test
-Téléphone
-06 00 00 01 08
-Écrire
-Appeler
 Modifier
+Écrire
+lucie@tilleuls.test
+Appeler
+06 00 00 01 08
 Structures
 2
-FT
 Festival des Tilleuls
 Production
 (postes du contact)
-Auch
+Festival · Auch
+Prochaine date 10 juil. 2027 — Nadia Ferrant Trio
 Retirer
-AO
 Association Ondes Vives
 Coordination
-Annecy
+Association · Annecy
 Retirer
 Rattacher à une structure
 Prospection
@@ -2693,62 +2648,93 @@ Nouveau projet
 Projets
 Structures
 Contacts
-FC
-
-BOOKING SEUL
-
 Frères Cobalt
 
-Prochaine date 3 déc. · La Cale Sèche
+Booking seul
 
-confirmées 2026
 3
+confirmées 2026
+2
 en cours
 2
 tâches
-2
-LA
-
-PRODUCTION
-
+3
+déc. 2026
+La Cale Sèche
+Brest
+6
+févr. 2027
+La Fabrique Sonore
+Lille
+7
+févr. 2027
+Le 106
+Rouen
 Lune Ardente
 
-Prochaine date 28 nov. · Le Hangar Bleu
+Production
 
-confirmées 2026
 5
+confirmées 2026
+1
 en cours
 1
-tâches
-1
-NFT
-
-PRODUCTION
-
+tâche
+28
+nov. 2026
+Le Hangar Bleu
+Nantes
+12
+déc. 2026
+Salle Paul-Verdier
+Lyon
+12
+mars 2027
+Le Rocher
+Marseille
 Nadia Ferrant Trio
 
-Prochaine date 5 déc. · Théâtre du Rempart
+Production
 
-confirmées 2026
 1
-en cours
+confirmée 2026
 0
-tâches
+en cours
 1
-ODM
-
-PRODUCTION
-
+tâche
+5
+déc. 2026
+Théâtre du Rempart
+Dijon
+29
+janv. 2027
+La Péniche
+Lille
+30
+janv. 2027
+L’Ancienne Belgique
+Bruxelles
 Orchestre de Minuit
 
-Prochaine date 18 déc. · Soirée privée — Domaine des Cèdres
+Production
 
-confirmées 2026
+1
+confirmée 2026
 1
 en cours
-1
-tâches
 2
+tâches
+18
+déc. 2026
+Soirée privée — Domaine des Cèdres
+16
+janv. 2027
+Le Préau
+Tours
+2
+avr. 2027
+Opéra de Limoges
+Limoges
 Projets inactifs 1
 ```
 </details>
@@ -2764,8 +2750,6 @@ Projets inactifs 1
 
 ```text
 Projets
-LA
-Lune Ardente
 
 Production
 ·
@@ -2774,12 +2758,19 @@ Actif
 Commission 20 % (par défaut)
 DONNÉES FICTIVES
 
+Lune Ardente
+
 Dossier Drive
 Copier le lien de la fiche artiste
 
 Nouvelle date
 Nouvelle tâche
 Modifier
+PROCHAINE DATE
+28
+nov. 2026
+Le Hangar Bleu
+Nantes · Confirmée Salle
 Aperçu
 Dates
 9
@@ -2798,89 +2789,44 @@ Modèles de mail
 Administratif
 Membres
 3
-Prochaines dates
-28 nov. 2026
+À l’affiche
+Toutes les dates (9)
+28
+nov. 2026
 Le Hangar Bleu
 Nantes
-Intérêt Festival
-Option Festival
-Confirmée Festival
-Intérêt Salle
-Option Salle
 Confirmée Salle
-Option Artiste
-Confirmée Artiste
-Annulée
-Sans Suite
-Sans statut
-12 déc. 2026
+12
+déc. 2026
 Salle Paul-Verdier
 Lyon
-Intérêt Festival
-Option Festival
-Confirmée Festival
 Intérêt Salle
-Option Salle
-Confirmée Salle
-Option Artiste
-Confirmée Artiste
-Annulée
-Sans Suite
-Sans statut
-12 mars 2027
+12
+mars 2027
 Le Rocher
 Marseille
-Intérêt Festival
-Option Festival
-Confirmée Festival
-Intérêt Salle
 Option Salle
-Confirmée Salle
-Option Artiste
-Confirmée Artiste
-Annulée
-Sans Suite
-Sans statut
-13 mars 2027
+13
+mars 2027
 Le Vauban
 Brest
-Intérêt Festival
-Option Festival
-Confirmée Festival
 Intérêt Salle
-Option Salle
-Confirmée Salle
-Option Artiste
-Confirmée Artiste
-Annulée
-Sans Suite
-Sans statut
-24 juil. 2027
+24
+juil. 2027
 Rencontres du Littoral
 Sète
 Intérêt Festival
-Option Festival
-Confirmée Festival
-Intérêt Salle
-Option Salle
-Confirmée Salle
-Option Artiste
-Confirmée Artiste
-Annulée
-Sans Suite
-Sans statut
-Exercices
+En cours
 
-Du 1er octobre au 30 septembre.
+1 tâche à faire · 4 suivis ouverts
 
-Exercice	Confirmées	Options	Intérêts	Dates	Cachets confirmés
-2026-2027
-01/10/2026 → 30/09/2027
-	2	1	3	6	6 100 €
-2025-2026
-01/10/2025 → 30/09/2026
-	3	0	0	3	6 500 €
-Comment sont comptés les cachets
+Tournée Écume jusqu’en juin. Jeune public : séances scolaires possibles en matinée.
+Derniers échanges
+Tous (2)
+18 nov. · Mail
+Envoi du dossier de presse Tournée Écume aux salles de l’Ouest.
+5 nov. · Appel
+Point avec l’équipe : jauge minimale 300, pas de date en janvier.
 Spectacles
 2
 Nouveau spectacle
@@ -2898,11 +2844,6 @@ Proposé pour les nouvelles dates
 
 Budget type de chaque spectacle : non repris dans le prototype.
 
-En cours
-
-1 tâche à faire · 4 suivis ouverts
-
-Tournée Écume jusqu’en juin. Jeune public : séances scolaires possibles en matinée.
 Accueil
 
 Repris dans les contrats et les mails. Enregistré dès que tu quittes le champ.
@@ -2912,6 +2853,18 @@ Mise à disposition du lieu (montage, balances), en heures
 Chambres single
 Chambres twin
 Commission L’ArtBo (%)
+Exercices
+
+Du 1er octobre au 30 septembre.
+
+Exercice	Confirmées	Options	Intérêts	Dates	Cachets confirmés
+2026-2027
+01/10/2026 → 30/09/2027
+	2	1	3	6	6 100 €
+2025-2026
+01/10/2025 → 30/09/2026
+	3	0	0	3	6 500 €
+Comment sont comptés les cachets
 ```
 </details>
 
@@ -2926,8 +2879,6 @@ Commission L’ArtBo (%)
 
 ```text
 Projets
-LA
-Lune Ardente
 
 Production
 ·
@@ -2936,12 +2887,19 @@ Actif
 Commission 20 % (par défaut)
 DONNÉES FICTIVES
 
+Lune Ardente
+
 Dossier Drive
 Copier le lien de la fiche artiste
 
 Nouvelle date
 Nouvelle tâche
 Modifier
+PROCHAINE DATE
+28
+nov. 2026
+Le Hangar Bleu
+Nantes · Confirmée Salle
 Aperçu
 Dates
 9
