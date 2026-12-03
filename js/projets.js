@@ -51,6 +51,26 @@
   const modeLabel = p => p.mode === 'booking' ? 'Booking seul' : 'Production';
   const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   const monthOf = d => `${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
+  // V15 : la saison (exercice du 01/10 au 30/09) en 12 mois ; chaque date est une marque dont la forme dit le statut
+  const SM = ['oct.', 'nov.', 'déc.', 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.'];
+  function season(p, big = false){
+    const { esc } = X(), y0 = Number(TODAY.slice(5, 7)) >= 10 ? Number(TODAY.slice(0, 4)) : Number(TODAY.slice(0, 4)) - 1;
+    const from = `${y0}-10-01`, to = `${y0 + 1}-09-30`, list = showsOf(p.id).filter(s => s.date >= from && s.date <= to && stage(s.status) !== 'off' && !s.archived_at);
+    const mi = d => { const m = Number(d.slice(5, 7)); return m >= 10 ? m - 10 : m + 2; }, dim = d => new Date(Number(d.slice(0, 4)), Number(d.slice(5, 7)), 0).getDate();
+    const nowM = mi(TODAY), nowX = Math.round((Number(TODAY.slice(8, 10)) - .5) / dim(TODAY) * 100), x = d => Math.round((Number(d.slice(8, 10)) - .5) / dim(d) * 100);
+    const n = k => list.filter(s => stage(s.status) === k).length;
+    const mk = s => `<i class="ss-m sg-${stage(s.status)}" style="left:${x(s.date)}%" title="${esc(BK().fmtMed(s.date) + ' ' + s.date.slice(0, 4) + ' — ' + s.venue + ' · ' + s.status)}"></i>`;
+    const label = `Saison ${y0}-${y0 + 1} : ${n('conf')} confirmée${n('conf') > 1 ? 's' : ''}, ${n('opt')} option${n('opt') > 1 ? 's' : ''}, ${n('int')} intérêt${n('int') > 1 ? 's' : ''}`;
+    if (!big){   // compacte (liste) : une ligne de 12 mois, marques sur trois hauteurs
+      const cells = SM.map((m, i) => `<span class="ss-c ${i < nowM ? 'is-past' : ''}">${list.filter(s => mi(s.date) === i).map(mk).join('')}${i === nowM ? `<b class="ss-now" style="left:${nowX}%"></b>` : ''}</span>`).join('');
+      return `<figure class="ss" aria-label="${esc(label)}"><div class="ss-g" aria-hidden="true">${cells}</div></figure>`;
+    }
+    // V15.1 : grande frise lue comme une table — une ligne par statut (libellé + nombre), une colonne par mois, aujourd'hui en accent
+    const lanes = [['conf', 'Confirmées'], ['opt', 'Options'], ['int', 'Intérêts']];
+    const head = `<span class="ss-h0">${y0}–${y0 + 1}</span>${SM.map((m, i) => `<span class="ss-mh ${i < nowM ? 'is-past' : ''} ${i === nowM ? 'is-now' : ''}"><span class="f">${esc(m)}</span><span class="i">${esc(m[0].toUpperCase())}</span></span>`).join('')}`;
+    const rows = lanes.map(([k, l]) => `<span class="ss-ll"><span>${l}</span><b>${n(k)}</b></span>${SM.map((m, i) => `<span class="ss-c ${i < nowM ? 'is-past' : ''}">${list.filter(s => mi(s.date) === i && stage(s.status) === k).map(mk).join('')}${i === nowM ? `<b class="ss-now" style="left:${nowX}%"></b>` : ''}</span>`).join('')}`).join('');
+    return `<figure class="ss is-big" aria-label="${esc(label)}"><div class="ss-t" aria-hidden="true">${head}${rows}</div></figure>`;
+  }
   const photo = (p, big = false) => `<span class="pj-ph ${big ? 'big' : ''} ${p.active ? '' : 'off'}" aria-hidden="true">${X().esc(initials(p.name))}</span>`;
 
   // ───────────────────────── Liste : cartes des artistes (actifs, puis inactifs repliés)
@@ -61,8 +81,8 @@
     const conf = yr.filter(s => stage(s.status) === 'conf').length, enc = yr.filter(s => ['int', 'opt'].includes(stage(s.status))).length;
     return `<li><article class="pj-card ${p.active ? '' : 'is-off'}"><div class="pj-id"><h3><button class="pj-card-a" type="button" data-act="pjOpen" data-id="${p.id}" aria-label="${esc(`${p.name}. Ouvrir le projet`)}">${esc(p.name)}</button></h3>
         <p class="pj-sub">${esc(modeLabel(p))}${p.active ? '' : ' · inactif'}</p>
-        <dl class="pj-stats"><div><dd>${conf}</dd><dt>confirmée${conf > 1 ? 's' : ''} ${y}</dt></div><div><dd>${enc}</dd><dt>en cours</dt></div><div><dd>${open}</dd><dt>tâche${open > 1 ? 's' : ''}</dt></div></dl></div>
-      ${next.length ? `<ol class="pj-tix" aria-label="Prochaines dates">${next.map(s => `<li><span class="pj-pd"><b>${esc(String(Number(s.date.slice(8, 10))))}</b><span>${esc(monthOf(s.date))}</span></span><span class="pj-tv">${esc(s.venue)}</span><span class="pj-tc">${esc(s.city || '')}</span></li>`).join('')}</ol>` : '<p class="pj-none">Aucune date à venir</p>'}</article></li>`;
+        ${season(p)}<dl class="pj-stats"><div><dd>${conf}</dd><dt>confirmée${conf > 1 ? 's' : ''} ${y}</dt></div><div><dd>${enc}</dd><dt>en cours</dt></div><div><dd>${open}</dd><dt>tâche${open > 1 ? 's' : ''}</dt></div></dl></div>
+      ${next.length ? `<ol class="pj-tix" aria-label="Prochaines dates">${next.map(s => `<li><span class="pj-pd"><b>${esc(String(Number(s.date.slice(8, 10))))}</b><span>${esc(monthOf(s.date))}</span></span><span class="pj-tv">${esc(s.venue)}${s.city ? `<span class="pj-tcity"> · ${esc(s.city)}</span>` : ''}</span><span class="pj-tc">${esc(s.city || '')}</span></li>`).join('')}</ol>` : '<p class="pj-none">Aucune date à venir</p>'}</article></li>`;
   }
   function listPage(){
     const { pageHead, D, icon, device } = X(), t = { ...D.MODULES.flatMap(m => m.tabs.map(x => ({ ...x, module: m }))).find(x => x.id === 'projets') };
@@ -95,7 +115,7 @@
     const hero = `<header class="pj-stage pj-hero ${p.active ? '' : 'is-off'}"><div class="pj-stage-t"><p class="pj-meta">${meta.map(esc).join('<span aria-hidden="true"> · </span>')}<span class="chip">Données fictives</span></p><h1>${esc(p.name)}</h1>
         <p class="pj-drive">${p.drive_artist_folder_id ? `<a href="#" data-act="pjSim" data-m="Ouvre le dossier Drive de l’artiste (non simulé)">${icon('folder', 'sm')}Dossier Drive</a>` : `<button class="linkbtn" type="button" data-act="pjFolder">${icon('folder', 'sm')}Créer son dossier Drive</button>`}
           <button class="linkbtn" type="button" data-act="pjSim" data-m="Lien de la fiche artiste copié (simulé) : l’artiste remplit sa fiche et dépose ses fichiers">${icon('link', 'sm')}Copier le lien de la fiche artiste</button></p>
-        <div class="pj-acts">${acts}</div></div>${feat}</header>`;
+        <div class="pj-acts">${acts}</div></div>${feat}${season(p, true)}</header>`;
     const tabs = `<nav class="stc-tabs pj-tabs" aria-label="Onglets de ${esc(p.name)}">${TABS(p).map(([k, l, n]) => `<button type="button" class="${k === tab ? 'on' : ''}" data-act="pjTab" data-tab="${k}" aria-current="${k === tab ? 'page' : 'false'}">${esc(l)}${n !== undefined && n !== '' && n !== 0 ? ` <span class="count">${esc(String(n))}</span>` : ''}</button>`).join('')}</nav>`;
     const body = { overview, dates: datesTab, suivis: suivisTab, tasks: tasksTab, logs: logsTab, links: p2 => linkList(p2, 'links', LINK_KINDS, 'https://…'), fiche: ficheTab, drive: driveTab, mails: mailsTab, admin: adminTab, members: membersTab }[tab](p);
     return `<div class="sv-top"><button class="btn ghost sm" type="button" data-act="pjBack">${icon('arrow-left', 'sm')}Projets</button></div>${hero}${tabs}<div class="pj-body">${body}</div>`;
