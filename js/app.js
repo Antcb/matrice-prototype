@@ -33,7 +33,7 @@
   const KEY = 'matrice-proto.prefs.v1';
   const fromProfile = p => { const pr = D.PROFILES[p]; return { profile: p, order: [...pr.order], shortcuts: [...pr.shortcuts], kpis: [...pr.kpis] }; };
   const DEFAULTS = () => ({
-    ...fromProfile('booking'), hidden: [], folded: [], blocks: ['dates', 'billetterie', 'taches', 'relances', 'pipeline', 'finances', 'messages'], hiddenBlocks: [], blockCol: {}, layout: 7, bk: null,
+    ...fromProfile('booking'), hidden: [], folded: [], blocks: ['taches', 'relances', 'dates', 'billetterie', 'messages', 'pipeline', 'finances'], hiddenBlocks: [], blockCol: {}, layout: 7, bk: null,
     appearance: 'system', darkFrom: '19:00', darkTo: '07:30', density: { desktop: 'compacte', tablet: 'compacte', phone: 'compacte' },
     palette: 'lagoon', bgLight: 'glacier', textSize: 1, weight: 'normal', leading: 'normal', tracking: 'normal', contrast: 'normal', zebra: true, glass: true, motion: true, mini: false, owner: true, navMulti: false, autoMini: true, dockW: null, bkGroup: 'month', svSort: 'last:desc', svWrap: false, svCols: null,
   });
@@ -48,6 +48,8 @@
     v.blocks = [...new Set((v.blocks || []).flatMap(map).filter(b => known.includes(b)))];
     // avant la V7, l'ordre enregistré ne suivait pas le Bento validé : disposition par défaut ; ensuite, l'ordre personnalisé est respecté
     if ((v.layout || 0) < 7){ v.blocks = [...known]; v.blockCol = {}; v.layout = 7; }
+    // V16 : l'ancien ordre par défaut (jamais modifié) passe au nouvel ordre par défaut ; un ordre personnalisé est conservé
+    if (JSON.stringify(v.blocks) === JSON.stringify(['dates', 'billetterie', 'taches', 'relances', 'pipeline', 'finances', 'messages'])) v.blocks = ['taches', 'relances', 'dates', 'billetterie', 'messages', 'pipeline', 'finances'];
     if (!v.blockCol || typeof v.blockCol !== 'object') v.blockCol = {};
     known.forEach(b => { if (!v.blocks.includes(b)) v.blocks.push(b); });
     v.hiddenBlocks = (v.hiddenBlocks || []).flatMap(map).filter(b => known.includes(b));
@@ -213,15 +215,19 @@
     return pageHead(t, { sub: `<span>${esc(cap(dLong(D.TODAY)))}</span>`,
         acts: `<button class="btn ghost icon tool" type="button" data-act="customize" aria-label="Personnaliser le tableau de bord" title="Personnaliser le tableau de bord">${icon('sliders-horizontal', 'sm')}</button>` })
       + hero()
-      + `<div class="bento"><div class="pair">${[0, 1].map(c => col(blocks, c)).join('')}</div>${col(blocks, 2)}</div>`;
+      + `<div class="bento">${[0, 1, 2].map(c => col(blocks, c)).join('')}</div>`;
   }
-  // Bento Mac : 3 colonnes indépendantes (gauche 31 %, centre 27 %, droite 42 %), sans hauteurs alignées de force
-  const COL = { dates: 0, billetterie: 0, taches: 1, relances: 1, pipeline: 1, finances: 2, messages: 2 };
+  // V16 : les trois colonnes personnalisables deviennent trois sections nommées — ce qui demande une action, ce qui arrive,
+  // où reprendre. Par défaut : tâches et relances / dates et billetterie / messagerie, suivis actifs et finances.
+  // La personnalisation (ordre, colonne, blocs masqués) est inchangée : changer un bloc de colonne le change de section.
+  const COL = { taches: 0, relances: 0, dates: 1, billetterie: 1, messages: 2, pipeline: 2, finances: 2 };
+  const SECTIONS = ['À traiter', 'Ce qui arrive', 'À reprendre'];
   const colOf = b => P.blockCol[b] ?? COL[b];
-  const col = (blocks, c) => `<div class="col col-${c}">${blocks.filter(b => colOf(b) === c).map(b => `<section class="card blk blk-${b}" aria-labelledby="h-${b}">${BLOCK[b]()}</section>`).join('')}</div>`;
+  const col = (blocks, c) => { const list = blocks.filter(b => colOf(b) === c); if (!list.length) return '';
+    return `<div class="col col-${c}" role="region" aria-labelledby="hs-${c}"><header class="dsec"><h2 id="hs-${c}">${esc(SECTIONS[c])}</h2></header>${list.map(b => `<section class="card blk blk-${b}" aria-labelledby="h-${b}">${BLOCK[b]()}</section>`).join('')}</div>`; };
   // Marqueur de section : pictogramme linéaire sur un petit support teinté par la palette
   const MARK = { dates: 'calendar-days', billetterie: 'ticket', taches: 'circle-check', relances: 'refresh-cw', pipeline: 'chart-column', finances: 'chart-spline', messages: 'mail' };
-  const cardHead = (id, title, count, tools = '') => `<div class="card-head">${MARK[id] ? `<span class="sec-mk" aria-hidden="true">${icon(MARK[id])}</span>` : ''}<h2 id="h-${id}">${esc(title)}</h2>${count != null ? `<span class="count">${count}</span>` : ''}<span class="grow"></span>${tools}</div>`;
+  const cardHead = (id, title, count, tools = '') => `<div class="card-head">${MARK[id] ? `<span class="sec-mk" aria-hidden="true">${icon(MARK[id])}</span>` : ''}<h3 id="h-${id}">${esc(title)}</h3>${count != null ? `<span class="count">${count}</span>` : ''}<span class="grow"></span>${tools}</div>`;
   const goBtn = (id, label) => `<a class="btn ghost sm go" href="#${id}" data-go="${id}" title="Ouvrir ${esc(label)}">${esc(label)}${icon('chevron-right', 'sm')}</a>`;
   const viewToggle = key => `<div class="chart-tools" role="group" aria-label="Affichage">
     <button class="btn sm icon" type="button" data-act="view" data-k="${key}" data-v="chart" aria-pressed="${S.views[key] === 'chart'}" aria-label="Graphique" title="Graphique">${icon('chart-line', 'sm')}</button>
@@ -259,10 +265,12 @@
   function hero(){
     const kpis = P.kpis.map(k => D.KPIS[k]).filter(Boolean);
     const pr = D.PROFILES[P.profile];
-    return `<section class="hero" aria-labelledby="h-hero">${HERO_CURVE}
+    // V16 : bandeau d'indicateurs sobre (plus de vague décorative) ; la saison n'est écrite qu'une fois, dans l'en-tête du bandeau
+    const note = k => String(k.note || '').replace(/,?\s*saison (2026-2027|en cours)/i, '').trim();
+    return `<section class="hero" aria-labelledby="h-hero">
       <div class="hero-top"><h2 id="h-hero">${esc(pr ? pr.label.split(' / ')[0] : 'Indicateurs')}</h2><span class="hero-meta">Saison 2026-2027</span></div>
       <dl class="hero-kpis">${kpis.map(k => `<div class="hk"><dt class="hk-l"><span class="hk-lf">${esc(k.label)}</span><span class="hk-ls" aria-hidden="true">${esc(k.m || k.label)}</span></dt>
-        <dd class="hk-v">${kpiValue(k)}</dd><dd class="hk-n">${k.warn ? icon('triangle-alert') : ''}${esc(k.note)}</dd></div>`).join('')}</dl></section>`;
+        <dd class="hk-v">${kpiValue(k)}</dd>${note(k) || k.warn ? `<dd class="hk-n">${k.warn ? icon('triangle-alert') : ''}${esc(note(k))}</dd>` : ''}</div>`).join('')}</dl></section>`;
   }
 
   // 3.2 Prochaines dates — timeline mensuelle (statut complet, repère de forme et de couleur sur l'axe)
@@ -294,13 +302,16 @@
     const tiles = [['late', 'En retard', 'triangle-alert'], ['today', 'Aujourd’hui', 'sun'], ['next', 'À venir', 'calendar-clock'], ['done', 'Terminées', 'check']];
     const prio = open.sort((a, b) => a.due.localeCompare(b.due)).slice(0, 4);
     return cardHead('taches', 'Tâches', null, goBtn('todo', 'To Do'))
-      + `<div class="rem-grid">${tiles.map(([k, l, ic]) => `<div class="rem rem-${k}"><span class="rem-ico" aria-hidden="true">${icon(ic)}</span><span class="rem-n">${c[k]}</span>
+      // V16.1 : tâches ouvertes d'abord ; « Terminées · 30 j » passe en retrait, sous la liste
+      + `<div class="rem-grid">${tiles.filter(([k]) => k !== 'done').map(([k, l, ic]) => `<div class="rem rem-${k}"><span class="rem-ico" aria-hidden="true">${icon(ic)}</span><span class="rem-n">${c[k]}</span>
           <span class="rem-l">${esc(l)}${k === 'done' ? '<span class="rem-p"> · 30 j</span><span class="sr"> ces 30 derniers jours</span>' : ''}</span></div>`).join('')}</div>`
       + (prio.length ? `<ul class="tasks" aria-label="À traiter en priorité">${prio.map(x => { const d = daysFrom(x.due);
           const st = d < 0 ? ['late', `En retard · ${-d} j`] : d === 0 ? ['today', 'Aujourd’hui'] : ['next', dDay(x.due)];
           return `<li class="tk-row"><label class="tick-w"><input type="checkbox" class="tick" data-tick="${x.i}" aria-label="Marquer comme faite : ${esc(x.t)}"></label>
             <span class="tk-b"><span class="tk-t">${esc(x.t)}</span><span class="tk-m">${esc(x.proj)} · ${esc(x.pole)}</span></span><span class="tk-st st-${st[0]}">${d < 0 ? icon('triangle-alert', 'sm') : ''}${esc(st[1])}</span></li>`; }).join('')}</ul>`
-        : '<p class="empty">Aucune tâche ouverte.</p>');
+        : '<p class="empty">Aucune tâche ouverte.</p>')
+      + `<p class="rem-foot"><span class="rem rem-done"><span class="rem-ico" aria-hidden="true">${icon('check')}</span><span class="rem-n">${c.done}</span>
+          <span class="rem-l">Terminées<span class="rem-p"> · 30 j</span><span class="sr"> ces 30 derniers jours</span></span></span></p>`;
   }
 
   // 3.4 Finances — chiffre d'affaires HT de la période, courbe réalisé / prévisionnel, encaissements TTC
@@ -612,7 +623,7 @@
   // Marqueur « Par défaut » / « Personnalisé » (V7) et bouton de restauration propre à chaque ensemble de réglages
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const defTag = def => `<span class="def-tag ${def ? '' : 'is-custom'}">${def ? 'Par défaut' : 'Personnalisé'}</span>`;
-  const COL_LABEL = ['Colonne gauche', 'Colonne centrale', 'Colonne droite'];
+  const COL_LABEL = ['À traiter (1re colonne)', 'Ce qui arrive (2e colonne)', 'À reprendre (3e colonne)'];
   const layoutIsDefault = () => same(P.blocks, DEFAULTS().blocks) && !Object.keys(P.blockCol).length && !P.hiddenBlocks.length;
   function customizeBody(){
     const opts = cur => Object.entries(D.KPIS).map(([k, v]) => `<option value="${k}" ${cur === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('');
@@ -622,11 +633,11 @@
         return `<li class="${off ? 'off' : ''}"><span class="t">${n}</span>
           <button class="btn ghost sm icon" type="button" data-act="moveBlock" data-id="${b}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="Monter ${n}">${icon('arrow-up', 'sm')}</button>
           <button class="btn ghost sm icon" type="button" data-act="moveBlock" data-id="${b}" data-d="1" ${i === list.length - 1 ? 'disabled' : ''} aria-label="Descendre ${n}">${icon('arrow-down', 'sm')}</button>
-          <select class="input cz-sel" data-blockcol="${b}" aria-label="Colonne de ${n}">${COL_LABEL.map((l, k) => `<option value="${k}" ${k === c ? 'selected' : ''}>${['Gauche', 'Centre', 'Droite'][k]}</option>`).join('')}</select>
+          <select class="input cz-sel" data-blockcol="${b}" aria-label="Colonne de ${n}">${COL_LABEL.map((l, k) => `<option value="${k}" ${k === c ? 'selected' : ''}>${['À traiter', 'Ce qui arrive', 'À reprendre'][k]}</option>`).join('')}</select>
           <button class="btn ghost sm icon" type="button" data-act="hideBlock" data-id="${b}" aria-pressed="${off}" aria-label="${off ? 'Afficher' : 'Masquer'} ${n}">${icon(off ? 'eye-off' : 'eye', 'sm')}</button></li>`; }).join('') || '<li class="empty-col"><span class="hint">Aucun bloc</span></li>'}</ul></div>`; };
     return `<div class="pnl-sec"><h3>Indicateurs du bloc principal ${defTag(kpiDef)}</h3>${P.kpis.map((k, i) => `<label class="field"><span>Indicateur ${i + 1}</span><select class="input" id="kpi-${i}" data-kpi="${i}">${opts(k)}</select></label>`).join('')}
         ${kpiDef ? '' : `<button class="btn sm" type="button" data-act="resetKpis">${icon('rotate-ccw', 'sm')}Indicateurs du profil</button>`}</div>
-      <div class="pnl-sec"><h3>Disposition des blocs ${defTag(layoutIsDefault())}</h3><p class="hint">Sur Mac, trois colonnes. Sur iPhone, les blocs se suivent de la colonne gauche à la colonne droite.</p>
+      <div class="pnl-sec"><h3>Disposition des blocs ${defTag(layoutIsDefault())}</h3><p class="hint">Trois sections : À traiter, Ce qui arrive, À reprendre. Sur Mac, côte à côte ; sur iPhone, l’une après l’autre.</p>
         ${[0, 1, 2].map(group).join('')}
         <button class="btn sm" type="button" data-act="resetLayout" ${layoutIsDefault() ? 'disabled' : ''}>${icon('rotate-ccw', 'sm')}Rétablir la disposition par défaut</button></div>
       <p class="hint">Enregistré automatiquement. Contenu définitif des indicateurs à confirmer selon le métier et les données disponibles.</p>`;
