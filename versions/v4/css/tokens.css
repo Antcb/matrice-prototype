@@ -1,0 +1,163 @@
+/* =====================================================================
+   MATRICE — jetons du design system (prototype UX/UI V4 « Creative Engineering × Backstage Studio »)
+   Source unique : neutres (ivoire / graphite), identités chromatiques (Electric Lagoon, Opal),
+   couleurs fonctionnelles, tailles, rayons, ombres, durées. Aucune valeur en dur ailleurs.
+   Attributs posés sur <html> par js/app.js : data-appearance (light|dark), data-palette (lagoon|opal).
+   ===================================================================== */
+
+@font-face{font-family:"Space Grotesk";src:url("../assets/fonts/space-grotesk-latin-var.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url("../assets/fonts/geist-latin-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../assets/fonts/ibm-plex-mono-latin-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+
+:root{
+  color-scheme: light;
+  --font-display: "Space Grotesk", "Geist", system-ui, sans-serif;
+  --font-ui: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Neutres — mode clair : ivoire */
+  --c-bg: #F5F2ED;          /* ivoire de référence */
+  --c-surface: #FFFFFF;     /* surfaces métier, toujours opaques */
+  --c-surface-2: #F8F6F2;   /* faits clés, encarts */
+  --c-line: #E6E1D9;
+  --c-ink: #1E1F22;         /* graphite de référence */
+  --c-ink-2: #5F6065;       /* 5,6:1 sur ivoire */
+  --c-ink-3: #62636A;       /* ≥ 4,5:1 sur survol */
+  --c-row-alt: #FAF8F5;
+  --c-hover: #EFEBE4;
+  --c-primary: #1E1F22; --c-on-primary: #FFFFFF;
+  --hair: rgb(30 31 34 / .08);
+  --hair-strong: rgb(30 31 34 / .14);
+
+  /* Identité chromatique — Electric Lagoon (défaut) */
+  --p1: #247E91; --p2: #72C9B4; --p3: #72C9B4;              /* bleu pétrole → menthe */
+  --accent: #247E91;        /* marques, traits */
+  --accent-ink: #1E6F80;    /* texte et icônes actives (5,2:1 sur ivoire) */
+  --accent-tint: rgb(36 126 145 / .11);
+  --accent-ring: rgb(36 126 145 / .38);
+  --grad: linear-gradient(110deg, var(--p1), var(--p2) 70%, var(--p3));
+  --grad-soft: linear-gradient(110deg, rgb(36 126 145 / .16), rgb(114 201 180 / .16));
+  --tile: radial-gradient(120% 90% at 100% 100%, rgb(114 201 180 / .42), rgb(114 201 180 / 0) 55%), linear-gradient(135deg, #1F6F80 0%, #247E91 100%);   /* indicateur mis en avant : texte blanc ≥ 4,7:1 sur la zone de texte */
+  --on-tile: #FFFFFF; --on-tile-2: rgb(255 255 255 / .86);
+  --tile-glow: 0 10px 24px -10px rgb(36 126 145 / .55);
+  --chart-fill-top: rgb(114 201 180 / .38); --chart-fill-bot: rgb(36 126 145 / 0);
+  --glow: rgb(114 201 180 / .55);
+
+  /* Couleurs fonctionnelles (étape 8) — indépendantes de la palette */
+  --c-ok: #52755D; --c-warn: #B59A3B; --c-warn-ink: #8B6F1E; --c-err: #A55353; --c-info: #56758C; --c-off: #737873;
+
+  /* Profondeur */
+  --shadow-card: 0 0 0 .5px rgb(30 31 34 / .07), 0 1px 2px rgb(30 31 34 / .04), 0 8px 24px -14px rgb(30 31 34 / .16);
+  --shadow-raise: 0 0 0 .5px rgb(30 31 34 / .08), 0 2px 6px -1px rgb(30 31 34 / .06), 0 18px 40px -16px rgb(30 31 34 / .24);
+  --shadow-float: 0 0 0 .5px rgb(30 31 34 / .10), 0 6px 14px -4px rgb(30 31 34 / .10), 0 30px 64px -20px rgb(30 31 34 / .32);
+  --scrim: rgb(30 31 34 / .26);
+  --plan: rgb(30 31 34 / .10);
+
+  /* Verre (navigation uniquement) */
+  --glass-bg: rgb(255 255 255 / .66); --glass-strong: rgb(255 255 255 / .80);
+  --glass-blur: 24px; --glass-sat: 1.8;
+  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / .75) 0, rgb(255 255 255 / .2) 34%, rgb(255 255 255 / 0) 60%);
+  --glass-rim: inset 0 1px 0 rgb(255 255 255 / 1), inset 0 0 0 .5px rgb(255 255 255 / .8), inset 0 -.5px 0 rgb(0 0 0 / .06);
+  --glass-shadow: 0 0 0 .5px rgb(0 0 0 / .08), 0 1px 2px rgb(0 0 0 / .05), 0 14px 34px -12px rgb(30 31 34 / .22), 0 36px 70px -34px rgb(30 31 34 / .26);
+  --lens: var(--accent-tint);
+  --lens-shadow: inset 0 0 0 .5px var(--accent-ring);
+  --thumb: #FFFFFF;
+  --thumb-shadow: 0 0 0 .5px rgb(0 0 0 / .08), 0 1px 2px rgb(0 0 0 / .08), 0 2px 6px -2px rgb(0 0 0 / .10);
+
+  /* Rayons — V4 : plus généreux (identité « studio ») */
+  --r-btn: 8px; --r-field: 8px; --r-table: 8px; --r-card: 14px; --r-menu: 12px; --r-modal: 16px; --r-panel: 18px; --r-nav: 18px; --r-tile: 12px;
+
+  /* Typographie */
+  --ts: 1;
+  --fs-page: calc(1.75rem * var(--ts));
+  --fs-section: calc(.9375rem * var(--ts));
+  --fs-body: calc(.875rem * var(--ts));
+  --fs-list: calc(.8125rem * var(--ts));
+  --fs-nav: calc(.875rem * var(--ts));
+  --fs-small: calc(.75rem * var(--ts));
+  --fs-kpi: calc(1.875rem * var(--ts));
+  --fw-body: 400; --fw-strong: 560; --fw-title: 650;
+  --lh: 1.45; --ls: 0;
+
+  /* Densité */
+  --row-h: 30px; --btn-h: 32px; --touch: 24px;
+  --gap: 14px; --pad: 16px; --pad-main: 28px;
+
+  /* Durées */
+  --d-panel: 180ms; --d-menu: 150ms; --d-modal: 160ms; --d-hover: 100ms; --d-toast: 150ms;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+
+  --side-w: 248px; --side-w-mini: 64px; --top-h: 56px; --dock-w: clamp(340px, 28vw, 440px); --frame: 10px;
+}
+
+/* Opal — palette alternative */
+:root[data-palette="opal"]{
+  --p1: #78B9AD; --p2: #A6B5E8; --p3: #D8A4C5;
+  --accent: #8C9FDB; --accent-ink: #4F6AA8;
+  --accent-tint: rgb(166 181 232 / .26); --accent-ring: rgb(120 140 210 / .45);
+  --grad: linear-gradient(110deg, var(--p1), var(--p2) 50%, var(--p3));
+  --grad-soft: linear-gradient(110deg, rgb(120 185 173 / .18), rgb(166 181 232 / .18) 50%, rgb(216 164 197 / .18));
+  --tile: linear-gradient(135deg, #78B9AD 0%, #A6B5E8 55%, #D8A4C5 100%);
+  --on-tile: #1E1F22; --on-tile-2: rgb(30 31 34 / .78);
+  --tile-glow: 0 10px 24px -10px rgb(166 181 232 / .7);
+  --chart-fill-top: rgb(166 181 232 / .42); --chart-fill-bot: rgb(216 164 197 / 0);
+  --glow: rgb(166 181 232 / .65);
+}
+
+/* Mode sombre — graphite de référence */
+:root[data-appearance="dark"]{
+  color-scheme: dark;
+  --c-bg: #1E1F22; --c-surface: #27282C; --c-surface-2: #2E2F34; --c-line: #3A3B40;
+  --c-ink: #ECECEE; --c-ink-2: #B4B5BA; --c-ink-3: #AEAFB5;
+  --c-row-alt: #2B2C30; --c-hover: #303136;
+  --c-primary: #ECECEE; --c-on-primary: #1E1F22;
+  --hair: rgb(255 255 255 / .07); --hair-strong: rgb(255 255 255 / .13);
+  --accent: #72C9B4; --accent-ink: #72C9B4; --accent-tint: rgb(114 201 180 / .15); --accent-ring: rgb(114 201 180 / .45);
+  --chart-fill-top: rgb(114 201 180 / .34); --chart-fill-bot: rgb(36 126 145 / 0);
+  --c-ok: #82A08A; --c-warn: #C2A64E; --c-warn-ink: #C2A64E; --c-err: #C98585; --c-info: #829EB4; --c-off: #959B95;
+  --shadow-card: 0 0 0 .5px rgb(255 255 255 / .07), 0 1px 2px rgb(0 0 0 / .3), 0 10px 26px -14px rgb(0 0 0 / .6);
+  --shadow-raise: 0 0 0 .5px rgb(255 255 255 / .08), 0 2px 6px -1px rgb(0 0 0 / .3), 0 18px 40px -14px rgb(0 0 0 / .6);
+  --shadow-float: 0 0 0 .5px rgb(255 255 255 / .10), 0 6px 14px -4px rgb(0 0 0 / .4), 0 30px 64px -20px rgb(0 0 0 / .7);
+  --scrim: rgb(0 0 0 / .5); --plan: rgb(236 236 238 / .12);
+  --glass-bg: rgb(46 47 52 / .62); --glass-strong: rgb(40 41 46 / .84);
+  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / .10) 0, rgb(255 255 255 / .03) 36%, rgb(255 255 255 / 0) 62%);
+  --glass-rim: inset 0 1px 0 rgb(255 255 255 / .14), inset 0 0 0 .5px rgb(255 255 255 / .09), inset 0 -1px 0 rgb(0 0 0 / .35);
+  --glass-shadow: 0 0 0 .5px rgb(0 0 0 / .6), 0 2px 4px rgb(0 0 0 / .25), 0 18px 44px -12px rgb(0 0 0 / .65);
+  --thumb: #3A3B41; --thumb-shadow: 0 0 0 .5px rgb(255 255 255 / .10), inset 0 1px 0 rgb(255 255 255 / .07), 0 1px 3px rgb(0 0 0 / .4);
+  --glow: rgb(114 201 180 / .6);
+}
+:root[data-appearance="dark"][data-palette="opal"]{
+  --accent: #A6B5E8; --accent-ink: #A6B5E8; --accent-tint: rgb(166 181 232 / .16); --accent-ring: rgb(166 181 232 / .45);
+  --chart-fill-top: rgb(166 181 232 / .34); --chart-fill-bot: rgb(216 164 197 / 0);
+  --glow: rgb(166 181 232 / .65);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-appearance]){ color-scheme: dark; --c-bg: #1E1F22; --c-surface: #27282C; --c-ink: #ECECEE; --c-ink-2: #B4B5BA; }
+}
+
+/* Réglages de confort */
+:root[data-contrast="high"]{ --c-ink-2: var(--c-ink); --c-ink-3: var(--c-ink-2); --hair: rgb(30 31 34 / .22); --hair-strong: rgb(30 31 34 / .32); --c-line: #CFC8BD; }
+:root[data-appearance="dark"][data-contrast="high"]{ --c-ink-3: #B4B5BA; --hair: rgb(255 255 255 / .18); --hair-strong: rgb(255 255 255 / .28); --c-line: #55565C; }
+:root[data-weight="strong"]{ --fw-body: 470; --fw-strong: 640; --fw-title: 700; }
+:root[data-leading="airy"]{ --lh: 1.65; }
+:root[data-tracking="wide"]{ --ls: .015em; }
+
+/* Densité — ordinateur */
+:root[data-density="standard"]{ --row-h: 36px; --gap: 16px; --pad: 18px; }
+:root[data-density="confort"]{ --row-h: 44px; --gap: 18px; --pad: 20px; }
+@media (max-width: 1023px){
+  :root{ --fs-page: calc(1.5rem * var(--ts)); --row-h: 32px; --btn-h: 36px; --pad-main: 20px; }
+  :root[data-density="standard"]{ --row-h: 38px; }
+  :root[data-density="confort"]{ --row-h: 44px; }
+}
+/* Téléphone */
+@media (max-width: 760px){
+  :root{ --fs-page: calc(1.5rem * var(--ts)); --fs-section: calc(.9375rem * var(--ts)); --fs-nav: calc(.6875rem * var(--ts));
+    --fs-kpi: calc(1.25rem * var(--ts)); --pad-main: 14px; --pad: 12px; --gap: 10px; --frame: 10px; --r-card: 14px; }
+}
+@media (pointer: coarse){ :root{ --touch: 44px; } }
+
+/* Animations coupées */
+:root[data-motion="off"]{ --d-panel: 0ms; --d-menu: 0ms; --d-modal: 0ms; --d-hover: 0ms; --d-toast: 0ms; }
+@media (prefers-reduced-motion: reduce){ :root{ --d-panel: 0ms; --d-menu: 0ms; --d-modal: 0ms; --d-hover: 0ms; --d-toast: 0ms; } }

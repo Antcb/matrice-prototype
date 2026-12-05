@@ -1,0 +1,50 @@
+/* Historique des versions — page autonome (ne dépend d'aucune version du prototype) */
+@font-face{font-family:"Geist";src:url("../assets/fonts/geist-latin-var.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("../assets/fonts/space-grotesk-latin-var.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--bg:#f6f6f3;--surface:#fff;--ink:#17191c;--ink-2:#5b6168;--hair:#e3e3de;--hair-strong:#cfcfc8;--accent:#1f6f7f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#141517;--surface:#1c1d20;--ink:#ecedee;--ink-2:#a3a8ad;--hair:#2b2d31;--hair-strong:#3a3d42;--accent:#7cc7d3}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.hist{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Geist",system-ui,-apple-system,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--accent)}
+.crumb{margin:0 0 18px;font-size:14px}
+h1{font:600 2.4rem/1.1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 12px}
+h2{font:600 1.2rem/1.25 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+.lead{max-width:70ch;color:var(--ink-2);margin:0 0 22px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+.muted{color:var(--ink-2);font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 14px "Geist",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--hair-strong)}
+.btn:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cmp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;margin:0 0 30px;border:1px solid var(--hair-strong);border-radius:12px;background:var(--surface)}
+.cmp>span{font-weight:600;margin-right:6px}
+select{min-height:40px;max-width:min(100%,340px);padding:6px 10px;border-radius:10px;border:1px solid var(--hair-strong);background:var(--surface);color:var(--ink);font:14px "Geist",system-ui,sans-serif}
+.tl{list-style:none;margin:0;padding:0}
+.ver{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--hair-strong)}
+.when{display:flex;flex-direction:column;gap:2px;color:var(--ink-2);font-size:14px}
+.when time{color:var(--ink);font-weight:600}
+.ver header{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:10px}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:400;margin-right:6px;color:var(--ink-2)}
+.tag{font-size:13px;padding:2px 8px;border:1px solid var(--accent);border-radius:999px;color:var(--accent)}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:0}
+dt{color:var(--ink-2);font-size:14px}
+dd{margin:0}
+dd ul{margin:0;padding-left:18px}
+ul.inline{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.note{margin:10px 0 0;color:var(--ink-2);font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.miss{margin-top:30px;padding-top:20px;border-top:2px solid var(--ink)}
+.miss ul{padding-left:18px}
+.foot{margin-top:30px;color:var(--ink-2);font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;height:auto;border:1px solid var(--hair-strong);border-radius:8px;background:var(--surface)}
+.gal figcaption{font-size:13px;color:var(--ink-2);margin-top:4px;word-break:break-all}
+.cmp-page{height:100vh;display:flex;flex-direction:column}
+.cmp.bar{margin:0;border-radius:0;border-width:0 0 1px}
+.duo{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+.duo iframe{width:100%;height:100%;border:0;border-right:1px solid var(--hair-strong);background:#fff}
+@media (max-width:700px){.ver{grid-template-columns:1fr;gap:6px}.when{flex-direction:row;gap:10px}dl{grid-template-columns:1fr}dt{margin-top:6px}h1{font-size:2rem}.duo{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
