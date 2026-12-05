@@ -9,9 +9,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 V = json.load(open(os.path.join(HERE, 'versions.json')))
 MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
 git = lambda *a: subprocess.run(['git', '-C', REPO, *a], check=True, capture_output=True).stdout
-SHIM = ('<script>/* Historique des versions : préférences isolées pour cette version (ajout de l’historique, seul écart avec le commit d’origine) */'
+SHIM = ('<script>/* Historique des versions : préférences isolées pour cette version (ajout de l’historique) */'
         '(function(){var p="matrice-historique:%s:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;'
-        'S.getItem=function(k){return g.call(this,p+k)};S.setItem=function(k,v){return s.call(this,p+k,v)};S.removeItem=function(k){return r.call(this,p+k)};})();</script>')
+        'S.getItem=function(k){return g.call(this,p+k)};S.setItem=function(k,v){return s.call(this,p+k,v)};S.removeItem=function(k){return r.call(this,p+k)};})();</script>'
+        # lien de retour vers l'historique (masqué dans les cadres de la comparaison)
+        '<link rel="stylesheet" href="../../historique/lien.css?v=2"><script>(function(){if(window.top!==window)return;function add(){if(!document.body||document.querySelector(".matrice-hist-link"))return;'
+        'var a=document.createElement("a");a.className="matrice-hist-link";a.href="../../historique/";a.textContent="← Historique des versions";document.body.appendChild(a)}'
+        'function start(){add();new MutationObserver(add).observe(document.body,{childList:true})}'
+        'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();</script>')
+# Correctif d'affichage de la V8.2.2 (page vide de 761 à 1023 px), appliqué aux versions qui ont ce défaut
+COMPAT_761 = '<style>/* Historique : correctif d’affichage repris de la V8.2.2 (page vide de 761 à 1023 px) */@media (max-width:1023px){html body .side{position:fixed}}</style>'
 for d in ('versions', 'historique/planches'):
     shutil.rmtree(os.path.join(SITE, d), ignore_errors=True)
 manifest = {}
@@ -30,7 +37,9 @@ for e in V:
         files[rel] = data
     idx = files['index.html'].decode()
     assert idx.count('<head>') == 1
-    files['index.html'] = idx.replace('<head>', '<head>' + SHIM % e['id'], 1).encode()
+    css = files.get('css/app.css', b'').decode()
+    e['compat_761'] = '\n.side{position:relative}' in css and '@media (max-width:1023px)' in css
+    files['index.html'] = idx.replace('<head>', '<head>' + SHIM % e['id'], 1).replace('</head>', (COMPAT_761 if e['compat_761'] else '') + '</head>', 1).encode()
     for rel, data in files.items():
         os.makedirs(os.path.dirname(os.path.join(dest, rel)) or dest, exist_ok=True)
         open(os.path.join(dest, rel), 'wb').write(data)
@@ -63,7 +72,7 @@ def entry(i, e):
     ec = ''.join(f'<li>{html.escape(x)}</li>' for x in e['ecrans'])
     ch = ''.join(f'<li>{html.escape(x)}</li>' for x in e['changements'])
     pl = ''.join(f'<a class="btn ghost" href="{p["url"]}" target="_blank" rel="noopener">Planches {html.escape(p["dossier"])} <span class="muted">· {p["n"]} images · archive non interactive</span> ↗</a>' for p in e['planches_liens'])
-    note = f'<p class="note">{html.escape(e["note"])}</p>' if e.get('note') else ''
+    note = (f'<p class="note">{html.escape(e["note"])}</p>' if e.get('note') else '') + ('<p class="note">Correctif d’affichage ajouté dans l’historique : la page restait vide entre 761 et 1023 px de large (défaut corrigé à l’époque en V8.2.2).</p>' if e.get('compat_761') else '')
     cur = '<span class="tag">Version courante du site</span>' if e.get('courante') else ''
     return f'''<li class="ver" id="{e["id"]}"><div class="when"><time datetime="{e["date_iso"][:10]}">{e["date"]}</time><span class="mono">{e["date_iso"][11:]}</span></div>
 <article><header><h2><span class="num">{html.escape(e["nom"])}</span> {html.escape(e["titre"])}</h2>{cur}</header>
@@ -84,7 +93,7 @@ open(os.path.join(SITE, 'historique', 'index.html'), 'w').write(f'''<!DOCTYPE ht
 <li><strong>Planche de référence « Creative Engineering × Backstage Studio »</strong> (base de la V4, 27/11/2026) : fournie dans la conversation de travail, elle n’a été conservée ni dans le dépôt ni dans les comptes rendus. Seule la V4 interactive qui en découle est disponible.</li>
 <li><strong>Captures des V1 à V9</strong> : prises pendant le travail, mais non enregistrées avec les versions (seules les planches à partir de la V9.1 l’ont été).</li>
 </ul></section>
-<p class="foot">Source : commits du dossier <span class="mono">prototype-ux/</span> (branche <span class="mono">ux/refonte-uxui</span> du dépôt Antcb/lartbo-matrice), publications du site et de l’artefact, comptes rendus du projet. Seul écart avec chaque commit : le script d’isolation des préférences ajouté en tête de page.</p>
+<p class="foot">Source : commits du dossier <span class="mono">prototype-ux/</span> (branche <span class="mono">ux/refonte-uxui</span> du dépôt Antcb/lartbo-matrice), publications du site et de l’artefact, comptes rendus du projet. Écarts avec chaque commit : le script d’isolation des préférences, le lien de retour vers l’historique et, pour les V5 à V8.2.1, le correctif d’affichage de la V8.2.2 (page vide entre 761 et 1023 px).</p>
 </main></body></html>''')
 open(os.path.join(SITE, 'historique', 'comparer.html'), 'w').write(f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Comparer deux versions · MATRICE (prototype)</title><link rel="stylesheet" href="historique.css?v=2"></head><body class="hist cmp-page">

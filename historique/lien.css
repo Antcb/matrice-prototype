@@ -1,5 +1,5 @@
 /* Lien discret vers l'historique, ajouté au prototype courant (seul ajout à la V8.1) */
-.matrice-hist-link{position:fixed;z-index:2147483000;right:12px;bottom:12px;padding:5px 10px;border-radius:999px;font:500 12px/1.2 system-ui,-apple-system,sans-serif;color:#3d4248;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.12);text-decoration:none;opacity:.7;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.matrice-hist-link{max-width:calc(100vw - 24px);position:fixed;z-index:2147483000;right:12px;bottom:12px;padding:5px 10px;border-radius:999px;font:500 12px/1.2 system-ui,-apple-system,sans-serif;color:#3d4248;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.12);text-decoration:none;opacity:.7;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .matrice-hist-link:hover,.matrice-hist-link:focus-visible{opacity:1;text-decoration:underline}
 @media (prefers-color-scheme:dark){.matrice-hist-link{color:#d5d8db;background:rgba(28,29,32,.82);border-color:rgba(255,255,255,.14)}}
 @media (max-width:767px){.matrice-hist-link{bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}}
