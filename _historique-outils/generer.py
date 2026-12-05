@@ -74,7 +74,7 @@ items = ''.join(entry(i, e) for i, e in enumerate(V))
 opt = lambda sel: ''.join(f'<option value="{e["id"]}"{" selected" if e["id"] == sel else ""}>{html.escape(e["nom"])} — {html.escape(e["titre"])}</option>' for e in V)
 cur = next((e['id'] for e in V if e.get('courante')), V[-2]['id'])
 open(os.path.join(SITE, 'historique', 'index.html'), 'w').write(f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Historique des versions · MATRICE (prototype)</title><link rel="stylesheet" href="historique.css"></head><body class="hist">
+<title>Historique des versions · MATRICE (prototype)</title><link rel="stylesheet" href="historique.css?v=2"></head><body class="hist">
 <main class="wrap"><p class="crumb"><a href="../">← Prototype actuel</a></p>
 <h1>Historique des versions</h1>
 <p class="lead">Toutes les versions du prototype MATRICE depuis le 26 novembre 2026, dans l’ordre chronologique. Données fictives. Chaque version s’ouvre dans un nouvel onglet avec ses propres styles, scripts et ressources, telle qu’elle a été enregistrée ; ses préférences (thème, densité, disposition…) sont gardées à part de celles des autres versions et du prototype actuel.</p>
@@ -87,8 +87,11 @@ open(os.path.join(SITE, 'historique', 'index.html'), 'w').write(f'''<!DOCTYPE ht
 <p class="foot">Source : commits du dossier <span class="mono">prototype-ux/</span> (branche <span class="mono">ux/refonte-uxui</span> du dépôt Antcb/lartbo-matrice), publications du site et de l’artefact, comptes rendus du projet. Seul écart avec chaque commit : le script d’isolation des préférences ajouté en tête de page.</p>
 </main></body></html>''')
 open(os.path.join(SITE, 'historique', 'comparer.html'), 'w').write(f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Comparer deux versions · MATRICE (prototype)</title><link rel="stylesheet" href="historique.css"></head><body class="hist cmp-page">
-<form class="cmp bar"><a href="./">← Historique</a><label class="sr" for="a">Version de gauche</label><select id="a" name="a">{opt(cur)}</select><label class="sr" for="b">Version de droite</label><select id="b" name="b">{opt(V[-1]["id"])}</select><button class="btn" type="submit">Afficher</button></form>
-<div class="duo"><iframe id="fa" title="Version de gauche"></iframe><iframe id="fb" title="Version de droite"></iframe></div>
-<script src="comparer.js"></script></body></html>''')
+<title>Comparer deux versions · MATRICE (prototype)</title><link rel="stylesheet" href="historique.css?v=2"></head><body class="hist cmp-page">
+<form class="cmp bar" method="get"><a href="./">← Historique</a><label class="sr" for="a">Version de gauche</label><select id="a" name="a">{opt(cur)}</select><label class="sr" for="b">Version de droite</label><select id="b" name="b">{opt(V[-1]["id"])}</select><button class="btn" type="submit">Afficher</button></form>
+<div class="duo">
+<section class="pane" aria-labelledby="la"><p class="pane-head"><span id="la" class="pane-name"></span><a id="oa" class="pane-open" href="../versions/{cur}/" target="_blank" rel="noopener">Ouvrir cette version ↗</a></p><iframe id="fa" title="Version de gauche" src="../versions/{cur}/"></iframe></section>
+<section class="pane" aria-labelledby="lb"><p class="pane-head"><span id="lb" class="pane-name"></span><a id="ob" class="pane-open" href="../versions/{V[-1]["id"]}/" target="_blank" rel="noopener">Ouvrir cette version ↗</a></p><iframe id="fb" title="Version de droite" src="../versions/{V[-1]["id"]}/"></iframe></section>
+</div>
+<script src="comparer.js?v=2"></script></body></html>''')
 print(len(V), 'versions générées')

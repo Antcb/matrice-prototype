@@ -43,8 +43,15 @@ ul.inline{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}
 .gal figure{margin:0}
 .gal img{display:block;width:100%;height:auto;border:1px solid var(--hair-strong);border-radius:8px;background:var(--surface)}
 .gal figcaption{font-size:13px;color:var(--ink-2);margin-top:4px;word-break:break-all}
-.cmp-page{height:100vh;display:flex;flex-direction:column}
-.cmp.bar{margin:0;border-radius:0;border-width:0 0 1px}
-.duo{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
-.duo iframe{width:100%;height:100%;border:0;border-right:1px solid var(--hair-strong);background:#fff}
-@media (max-width:700px){.ver{grid-template-columns:1fr;gap:6px}.when{flex-direction:row;gap:10px}dl{grid-template-columns:1fr}dt{margin-top:6px}h1{font-size:2rem}.duo{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+/* Comparaison : hauteurs sans pourcentage (Safari ne résout pas height:100% d'un cadre dans une cellule de grille étirée) */
+.cmp-page{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
+.cmp.bar{flex:none;margin:0;border-radius:0;border-width:0 0 1px}
+.duo{flex:1 1 auto;position:relative;min-height:0}
+.pane{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--hair-strong)}
+.pane:first-child{left:0;width:50%}
+.pane:last-child{left:50%;right:0;border-right:0}
+.pane-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:6px 12px;min-height:36px;border-bottom:1px solid var(--hair);background:var(--surface);font-size:14px}
+.pane-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.pane-open{flex:none;font-weight:500}
+.pane iframe{flex:1 1 0;display:block;width:100%;min-height:0;border:0;background:#fff}
+@media (max-width:700px){.ver{grid-template-columns:1fr;gap:6px}.when{flex-direction:row;gap:10px}dl{grid-template-columns:1fr}dt{margin-top:6px}h1{font-size:2rem}.pane:first-child{width:auto;right:0;bottom:50%;border-right:0;border-bottom:1px solid var(--hair-strong)}.pane:last-child{left:0;top:50%}}
